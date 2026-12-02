@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UKIR.IN – Gravir laser custom di kayu &amp; kulit</title>
+<meta name="description" content="Tumbler kayu, dompet kulit, wadah sendok garpu, wadah bekal, dan papan nama dengan gravir laser sesuai tulisanmu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;700&family=Great+Vibes&family=Montserrat:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { display: ['Fraunces','Georgia','serif'], sans: ['Inter','system-ui','sans-serif'] },
+    colors: { bg:'var(--bg)', fg:'var(--fg)', card:'var(--card)', muted:'var(--muted)', line:'var(--line)',
+              wood:'#c08a52', woodd:'#8a5a2b', slate:'#232a33', slated:'#171c22' }
+  } }
+};
+</script>
+<style>
+  :root { --bg:#f6f2ec; --fg:#232a33; --card:#ffffff; --muted:#5f6670; --line:#e3dacd; color-scheme: light; box-sizing:border-box;
+          padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#161a20; --fg:#eee7dc; --card:#1f252d; --muted:#a2a9b3; --line:#323a45; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg:#161a20; --fg:#eee7dc; --card:#1f252d; --muted:#a2a9b3; --line:#323a45; color-scheme: dark; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+  body { background: var(--bg); color: var(--fg); font-family: 'Inter', system-ui, sans-serif; }
+  body::before { content:""; position:fixed; inset:0 0 auto; height: env(safe-area-inset-top, 0px); background:#171c22; z-index:60; }
+  .opt[aria-checked="true"] { border-color:#c08a52; box-shadow: 0 0 0 2px #c08a5266; background: var(--card); }
+  :focus-visible { outline:2px solid #c08a52; outline-offset:2px; }
+
+  /* Laser-burned engraving overlay */
+  .eng { position:absolute; display:inline-flex; align-items:center; gap:.3em; width:max-content; white-space:nowrap; line-height:1.15;
+         color:#281408; opacity:.88; mix-blend-mode:multiply; pointer-events:none; user-select:none;
+         text-shadow: 0px 1px 1px rgba(255,255,255,0.25), 0px -1px 1px rgba(0,0,0,0.6); }
+  .eng.frame { padding:.3em .8em; border:max(1px,.035em) solid currentColor; border-radius:.18em; }
+  .eng.frame::after { content:""; position:absolute; inset:.13em; border:max(1px,.016em) solid currentColor; border-radius:.1em; opacity:.7; }
+  .eng .orn { display:inline-block; flex:none; width:2.2em; height:1em; }
+
+  .beam { animation: sweep 1s ease-out 1; }
+  @keyframes sweep { from { transform: translateX(-100%); opacity:1 } to { transform: translateX(400%); opacity:0 } }
+  @media (prefers-reduced-motion: reduce) { .beam { animation:none } html { scroll-behavior:auto } }
+  .drawer { transition: transform .3s ease; }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-40 bg-slated text-white" style="top:env(safe-area-inset-top,0px)">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <a href="#top" class="font-display text-xl font-bold tracking-tight">UKIR<span class="text-wood">.IN</span></a>
+    <nav class="hidden gap-6 text-sm text-white/80 sm:flex">
+      <a href="#produk" class="hover:text-white">Produk</a>
+      <a href="#studio" class="hover:text-white">Studio gravir</a>
+      <a href="#cara" class="hover:text-white">Cara pesan</a>
+    </nav>
+    <button id="openCart" class="relative flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm hover:bg-white/10" aria-label="Buka keranjang">
+      <i data-lucide="shopping-bag" class="h-4 w-4"></i><span>Keranjang</span>
+      <span id="cartBadge" class="absolute -right-1 -top-1 hidden h-5 min-w-5 items-center justify-center rounded-full bg-wood px-1 text-xs font-semibold text-slated">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+<section class="bg-slated text-white">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 md:py-20">
+    <div>
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-white/80"><i data-lucide="zap" class="h-4 w-4 text-wood"></i>Dibuat sesuai pesanan di Indonesia</p>
+      <h1 class="font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">Tulisanmu, terbakar rapi di kayu dan kulit.</h1>
+      <p class="mt-5 max-w-md text-lg leading-relaxed text-white/75">Tumbler, dompet, wadah bekal, dan papan nama dengan gravir laser berisi nama atau kalimat yang berarti bagimu. Lihat hasilnya langsung sebelum memesan.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#studio" class="rounded-full bg-wood px-6 py-3 font-semibold text-slated hover:bg-[#d29a60]">Rancang gravirmu</a>
+        <a href="#produk" class="rounded-full border border-white/25 px-6 py-3 font-semibold hover:bg-white/10">Lihat produk</a>
+      </div>
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70">
+        <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-wood"></i>Gravir gratis</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-wood"></i>Dikirim 3–5 hari</li>
+        <li class="flex items-center gap-2"><i data-lucide="check" class="h-4 w-4 text-wood"></i>Pesan lewat WhatsApp</li>
+      </ul>
+    </div>
+    <div class="mx-auto w-full max-w-md overflow-hidden rounded-3xl bg-[#2b333d] shadow-2xl" aria-hidden="true">
+      <div id="heroArt" class="relative aspect-square w-full"></div>
+    </div>
+  </div>
+</section>
+
+<section id="produk" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <h2 class="font-display text-3xl font-bold sm:text-4xl">Pilih medianya</h2>
+  <p class="mt-2 max-w-xl text-muted">Kayu solid dan kulit pilihan. Setiap pesanan digravir laser dengan posisi yang sudah kami sesuaikan untuk tiap produk.</p>
+  <div id="catalog" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+</section>
+
+<section id="studio" class="border-y border-line bg-card">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="font-display text-3xl font-bold sm:text-4xl">Studio gravir</h2>
+    <p class="mt-2 max-w-xl text-muted">Pilih produk, ketik tulisanmu, lalu atur gaya dan posisinya. Pratinjau berubah saat kamu mengetik.</p>
+    <div class="mt-10 grid gap-8 lg:grid-cols-2">
+      <div>
+        <div class="relative overflow-hidden rounded-3xl bg-slate shadow-xl">
+          <div id="preview" class="relative aspect-square w-full" role="img" aria-label="Pratinjau gravir"></div>
+          <div id="beam" class="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-red-500/60 to-transparent opacity-0"></div>
+        </div>
+        <p class="mt-3 text-center text-xs text-muted">Pratinjau hanya simulasi. Kedalaman dan warna hasil akhir bergantung pada serat bahan. Posisi final kami konfirmasi di WhatsApp.</p>
+      </div>
+
+      <div class="space-y-6">
+        <fieldset>
+          <legend class="mb-2 text-sm font-semibold">1. Produk</legend>
+          <div id="prodPicker" class="grid grid-cols-3 gap-2 sm:grid-cols-5" role="radiogroup"></div>
+        </fieldset>
+        <div>
+          <label for="txt" class="mb-2 flex justify-between text-sm font-semibold"><span>2. Teks gravir</span><span id="count" class="font-normal text-muted">0/24</span></label>
+          <input id="txt" type="text" maxlength="24" value="Budi Santoso" autocomplete="off"
+            class="w-full rounded-xl border border-line bg-bg px-4 py-3 text-base outline-none focus:border-wood">
+        </div>
+        <fieldset>
+          <legend class="mb-2 text-sm font-semibold">3. Gaya font</legend>
+          <div id="fontPicker" class="grid grid-cols-3 gap-2" role="radiogroup"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="mb-2 text-sm font-semibold">4. Gaya gravir</legend>
+          <div id="stylePicker" class="grid grid-cols-3 gap-2" role="radiogroup"></div>
+        </fieldset>
+        <fieldset id="posWrap">
+          <legend class="mb-2 text-sm font-semibold">5. Posisi gravir</legend>
+          <div id="posPicker" class="flex flex-wrap gap-2" role="radiogroup"></div>
+        </fieldset>
+        <div class="flex items-center justify-between rounded-2xl border border-line bg-bg p-4">
+          <div>
+            <p id="selName" class="text-sm font-semibold"></p>
+            <p id="selPrice" class="text-lg font-bold text-woodd"></p>
+          </div>
+          <div class="flex items-center gap-1 rounded-full border border-line">
+            <button id="qMinus" class="h-10 w-10 text-lg" aria-label="Kurangi jumlah">−</button>
+            <span id="qty" class="w-6 text-center font-semibold">1</span>
+            <button id="qPlus" class="h-10 w-10 text-lg" aria-label="Tambah jumlah">+</button>
+          </div>
+        </div>
+        <button id="addCart" class="flex w-full items-center justify-center gap-2 rounded-full bg-slate px-6 py-4 font-semibold text-white hover:bg-slated dark:bg-wood dark:text-slated">
+          <i data-lucide="plus" class="h-5 w-5"></i>Tambah ke keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cara" class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+  <h2 class="font-display text-3xl font-bold sm:text-4xl">Dari ide sampai di depan pintu</h2>
+  <ol class="mt-10 grid gap-6 sm:grid-cols-3">
+    <li class="rounded-2xl border border-line bg-card p-6"><i data-lucide="pen-line" class="h-6 w-6 text-woodd"></i><h3 class="mt-3 font-semibold">1. Rancang</h3><p class="mt-1 text-sm text-muted">Ketik tulisanmu di studio, pilih gaya dan posisi, lalu masukkan ke keranjang.</p></li>
+    <li class="rounded-2xl border border-line bg-card p-6"><i data-lucide="message-circle" class="h-6 w-6 text-woodd"></i><h3 class="mt-3 font-semibold">2. Konfirmasi di WhatsApp</h3><p class="mt-1 text-sm text-muted">Pesananmu terbuka sebagai chat siap kirim. Kami membalas dengan info pembayaran dan ongkir.</p></li>
+    <li class="rounded-2xl border border-line bg-card p-6"><i data-lucide="package" class="h-6 w-6 text-woodd"></i><h3 class="mt-3 font-semibold">3. Kami gravir dan kirim</h3><p class="mt-1 text-sm text-muted">Pengerjaan 2–3 hari, lalu dikirim ke seluruh Indonesia.</p></li>
+  </ol>
+</section>
+</main>
+
+<footer class="bg-slated text-white/70">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-8 text-sm sm:flex-row sm:px-6">
+    <p class="font-display text-lg font-bold text-white">UKIR<span class="text-wood">.IN</span></p>
+    <p>© <span id="yr"></span> UKIR.IN. Gravir laser custom.</p>
+  </div>
+</footer>
+
+<div id="overlay" class="fixed inset-0 z-50 hidden bg-black/50"></div>
+<aside id="drawer" class="drawer fixed right-0 top-0 z-50 flex h-full w-full max-w-md translate-x-full flex-col bg-bg shadow-2xl" aria-label="Ringkasan pesanan" aria-hidden="true"
+       style="padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)">
+  <div class="flex items-center justify-between border-b border-line px-5 py-4">
+    <h2 class="font-display text-xl font-bold">Ringkasan pesanan</h2>
+    <button id="closeCart" class="rounded-full p-2 hover:bg-card" aria-label="Tutup keranjang"><i data-lucide="x" class="h-5 w-5"></i></button>
+  </div>
+  <ul id="cartList" class="flex-1 space-y-3 overflow-y-auto px-5 py-4"></ul>
+  <div class="border-t border-line px-5 py-4">
+    <div class="mb-3 flex items-center justify-between"><span class="text-muted">Total</span><span id="total" class="text-xl font-bold">Rp 0</span></div>
+    <a id="waLink" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-full bg-[#1f9d55] px-6 py-4 font-semibold text-white hover:bg-[#188346]">
+      <i data-lucide="message-circle" class="h-5 w-5"></i>Pesan via WhatsApp
+    </a>
+    <p class="mt-2 text-center text-xs text-muted">Ongkir dikonfirmasi di chat.</p>
+  </div>
+</aside>
+
+<script>
+(function () {
+  'use strict';
+  var WA_NUMBER = '6281326522920';
+
+  /* Placement values are % of the square product photo: x/y = text centre, rot = degrees,
+     maxW/maxH = largest text box, base = starting font size (% of photo width). Tweak to fine-tune. */
+  var PRODUCTS = [
+    { id:'tumbler', name:'Wooden Tumbler', short:'Tumbler', price:235000, img:'./1.png',
+      desc:'Balutan kayu asli, rim stainless, tutup flip.', def:'default', order:['default'],
+      pos:{ default:{ label:'Vertikal di tengah badan', x:49.7, y:58.5, rot:-90, maxW:52, maxH:18, base:5.4 } } },
+    { id:'wallet', name:'Leather Wallet (Dompet Kulit)', short:'Dompet', price:165000, img:'./2.png',
+      desc:'Kulit bertekstur dengan slot kartu dan jahitan rapi.', def:'br', order:['br','center'],
+      pos:{ br:{ label:'Kanan bawah', x:66, y:71.5, rot:0, maxW:33, maxH:11, base:5 },
+            center:{ label:'Tengah', x:51.5, y:65, rot:0, maxW:50, maxH:16, base:6.5 } } },
+    { id:'cutlery', name:'Cutlery Box (Wadah Sendok Garpu)', short:'Wadah Sendok', price:125000, img:'./3.png',
+      desc:'Kotak kayu panjang dengan tutup geser untuk sendok dan garpu.', def:'default', order:['default'],
+      pos:{ default:{ label:'Tengah tutup geser', x:45, y:43.5, rot:-16, maxW:46, maxH:6.5, base:4 } } },
+    { id:'lunch', name:'Wooden Lunch Box (Wadah Bekal)', short:'Wadah Bekal', price:195000, img:'./4.png',
+      desc:'Kotak bekal kayu oval dengan tiga sekat dan tutup lepas.', def:'default', order:['default'],
+      pos:{ default:{ label:'Tengah tutup atas', x:54, y:63.5, rot:2, maxW:52, maxH:16, base:7 } } },
+    { id:'nameplate', name:'Engraved Nameplate (Papan Nama Gravir)', short:'Papan Nama', price:145000, img:'./5.png',
+      desc:'Papan nama meja dari kayu gelap dengan muka miring.', def:'default', order:['default','center','br'],
+      pos:{ default:{ label:'Default (besar di tengah)', x:50, y:56, rot:12, maxW:64, maxH:20, base:9, bold:true },
+            center:{ label:'Tengah', x:50, y:56, rot:12, maxW:44, maxH:14, base:6.5, bold:true },
+            br:{ label:'Kanan bawah', x:69, y:65, rot:12, maxW:34, maxH:12, base:5, bold:true } } }
+  ];
+  var FONTS = [
+    { id:'serif',  label:'Serif',  css:"'Playfair Display', Georgia, serif", k:1,    ls:'0',     up:false },
+    { id:'script', label:'Script', css:"'Great Vibes', cursive",             k:1.35, ls:'0',     up:false },
+    { id:'modern', label:'Modern', css:"'Montserrat', system-ui, sans-serif",k:.8,   ls:'.14em', up:true  }
+  ];
+  var STYLES = [
+    { id:'plain',     label:'Polos',   sub:'Teks saja',   full:'Teks Saja (Polos)' },
+    { id:'frame',     label:'Bingkai', sub:'Garis tipis', full:'Minimalist Line Frame (Bingkai garis tipis)' },
+    { id:'botanical', label:'Daun',    sub:'Botanical',   full:'Botanical / Leaf Accent (Ornamen daun)' }
+  ];
+
+  var state = { product:'tumbler', font:'serif', style:'plain', pos:'default', qty:1, cart:[] };
+  var $ = function (id) { return document.getElementById(id); };
+  var idr = function (n) { return 'Rp ' + Number(n).toLocaleString('id-ID'); };
+  var byId = function (arr, id) { return arr.filter(function (x) { return x.id === id; })[0]; };
+
+  /* ---------- Engraving overlay engine ---------- */
+  var ro = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { fit(e.target); }); }) : null;
+
+  function leaf(mirror) {
+    var s = document.createElement('span'); s.className = 'orn'; s.setAttribute('aria-hidden', 'true');
+    if (mirror) s.style.transform = 'scaleX(-1)';
+    s.innerHTML = '<svg viewBox="0 0 60 24" width="100%" height="100%" fill="currentColor">' +
+      '<path d="M4 12H52" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="4" cy="12" r="1.8"/>' +
+      '<path d="M16 12C18 5 25 4 28 6C26 11 21 13 16 12Z"/><path d="M28 12C30 19 37 20 40 18C38 13 33 11 28 12Z"/>' +
+      '<path d="M40 12C42 6 48 5 51 7C49 11 45 13 40 12Z"/></svg>';
+    return s;
+  }
+  function fit(box) {
+    var pl = box.__pl, el = box.querySelector('.eng'), W = box.clientWidth;
+    if (!pl || !el || !W) return;
+    var size = pl.base * W / 100;
+    el.style.fontSize = size + 'px';
+    var w = el.offsetWidth, h = el.offsetHeight;
+    if (w && h) size *= Math.min(1, pl.maxW * W / 100 / w, pl.maxH * W / 100 / h);
+    el.style.fontSize = size + 'px';
+  }
+  function render(box, pid, o) {
+    var p = byId(PRODUCTS, pid), pl = p.pos[o.pos] || p.pos[p.def], f = byId(FONTS, o.font);
+    if (box.__pid !== pid) {
+      box.innerHTML = '';
+      var img = new Image(); img.src = p.img; img.alt = p.name; img.draggable = false;
+      img.className = 'absolute inset-0 h-full w-full object-contain';
+      box.appendChild(img); box.__pid = pid;
+    }
+    var old = box.querySelector('.eng'); if (old) old.remove();
+    var txt = (o.text || '').trim() || 'Teks Anda';
+    var eng = document.createElement('div');
+    eng.className = 'eng' + (o.style === 'frame' ? ' frame' : '');
+    eng.style.left = pl.x + '%'; eng.style.top = pl.y + '%';
+    eng.style.transform = 'translate(-50%,-50%) rotate(' + pl.rot + 'deg)';
+    eng.style.fontWeight = (pl.bold && f.id !== 'script') ? 700 : 500;
+    if (o.style === 'botanical') eng.appendChild(leaf(false));
+    var t = document.createElement('span');
+    t.style.fontFamily = f.css; t.style.fontSize = f.k + 'em'; t.style.letterSpacing = f.ls;
+    t.textContent = f.up ? txt.toUpperCase() : txt;
+    eng.appendChild(t);
+    if (o.style === 'botanical') eng.appendChild(leaf(true));
+    box.appendChild(eng);
+    box.__pl = pl;
+    fit(box);
+    if (ro) ro.observe(box);
+  }
+  function refitAll() { document.querySelectorAll('[data-eng]').forEach(fit); }
+
+  /* ---------- Hero + catalog ---------- */
+  function renderStatic() {
+    var hero = $('heroArt'); hero.setAttribute('data-eng', '1');
+    render(hero, 'tumbler', { text:'UKIR.IN', font:'modern', style:'plain', pos:'default' });
+    var cat = $('catalog'); cat.innerHTML = '';
+    PRODUCTS.forEach(function (p) {
+      var card = document.createElement('article');
+      card.className = 'flex flex-col overflow-hidden rounded-3xl border border-line bg-card';
+      var art = document.createElement('div'); art.className = 'relative aspect-square w-full bg-slate'; art.setAttribute('data-eng', '1');
+      art.setAttribute('role', 'img'); art.setAttribute('aria-label', p.name + ' dengan contoh gravir UKIR.IN');
+      var body = document.createElement('div'); body.className = 'flex flex-1 flex-col p-5';
+      var h = document.createElement('h3'); h.className = 'font-display text-lg font-bold leading-snug'; h.textContent = p.name;
+      var d = document.createElement('p'); d.className = 'mt-1 flex-1 text-sm text-muted'; d.textContent = p.desc;
+      var row = document.createElement('div'); row.className = 'mt-4 flex items-center justify-between gap-3';
+      var pr = document.createElement('span'); pr.className = 'text-lg font-bold text-woodd'; pr.textContent = idr(p.price);
+      var b = document.createElement('button'); b.className = 'rounded-full bg-slate px-4 py-2 text-sm font-semibold text-white hover:bg-slated dark:bg-wood dark:text-slated'; b.textContent = 'Kustomisasi';
+      b.addEventListener('click', function () {
+        state.product = p.id; state.pos = p.def; renderStudio();
+        $('studio').scrollIntoView(); $('txt').focus({ preventScroll: true });
+      });
+      row.appendChild(pr); row.appendChild(b);
+      body.appendChild(h); body.appendChild(d); body.appendChild(row);
+      card.appendChild(art); card.appendChild(body); cat.appendChild(card);
+      render(art, p.id, { text:'UKIR.IN', font:'serif', style:'plain', pos:p.def });
+    });
+  }
+
+  /* ---------- Studio ---------- */
+  function radio(parent, items, current, build, onPick) {
+    parent.innerHTML = '';
+    items.forEach(function (it) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(current === it.id));
+      build(b, it);
+      b.addEventListener('click', function () { onPick(it.id); });
+      parent.appendChild(b);
+    });
+  }
+  function renderPickers() {
+    var p = byId(PRODUCTS, state.product);
+    radio($('prodPicker'), PRODUCTS, state.product, function (b, it) {
+      b.className = 'opt flex flex-col items-center gap-1 rounded-xl border border-line bg-bg p-1.5 text-xs font-medium';
+      var im = new Image(); im.src = it.img; im.alt = ''; im.className = 'aspect-square w-full rounded-lg object-cover';
+      var s = document.createElement('span'); s.textContent = it.short; s.className = 'pb-1 text-center leading-tight';
+      b.appendChild(im); b.appendChild(s);
+    }, function (id) { state.product = id; state.pos = byId(PRODUCTS, id).def; renderStudio(); });
+
+    radio($('fontPicker'), FONTS, state.font, function (b, it) {
+      b.className = 'opt rounded-xl border border-line bg-bg px-2 py-3 text-xl';
+      b.style.fontFamily = it.css; b.textContent = it.label;
+    }, function (id) { state.font = id; renderStudio(); });
+
+    radio($('stylePicker'), STYLES, state.style, function (b, it) {
+      b.className = 'opt flex flex-col items-center rounded-xl border border-line bg-bg px-2 py-2.5 text-sm font-semibold';
+      var s = document.createElement('span'); s.textContent = it.label;
+      var sub = document.createElement('span'); sub.className = 'text-xs font-normal text-muted'; sub.textContent = it.sub;
+      b.appendChild(s); b.appendChild(sub);
+    }, function (id) { state.style = id; renderStudio(); });
+
+    var opts = p.order.map(function (k) { return { id:k, label:p.pos[k].label }; });
+    $('posWrap').classList.toggle('hidden', opts.length < 2);
+    radio($('posPicker'), opts, state.pos, function (b, it) {
+      b.className = 'opt rounded-full border border-line bg-bg px-4 py-2 text-sm font-medium'; b.textContent = it.label;
+    }, function (id) { state.pos = id; renderStudio(); });
+  }
+  function renderPreview(sweep) {
+    var txt = $('txt').value, p = byId(PRODUCTS, state.product);
+    render($('preview'), state.product, { text:txt, font:state.font, style:state.style, pos:state.pos });
+    $('preview').setAttribute('aria-label', 'Pratinjau ' + p.name + ' bergravir ' + (txt.trim() || 'tanpa teks'));
+    $('count').textContent = txt.length + '/24';
+    if (sweep) { var bm = $('beam'); bm.classList.remove('beam'); void bm.offsetWidth; bm.classList.add('beam'); }
+  }
+  function renderStudio() {
+    var p = byId(PRODUCTS, state.product);
+    renderPickers();
+    $('selName').textContent = p.name;
+    $('selPrice').textContent = idr(p.price * state.qty);
+    $('qty').textContent = state.qty;
+    renderPreview(true);
+  }
+
+  /* ---------- Cart ---------- */
+  function save() { try { localStorage.setItem('ukirin_cart_v2', JSON.stringify(state.cart)); } catch (e) {} }
+  function load() {
+    try {
+      var raw = localStorage.getItem('ukirin_cart_v2'), arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) state.cart = arr.filter(function (i) {
+        var p = i && byId(PRODUCTS, i.product);
+        return p && p.pos[i.pos] && byId(FONTS, i.font) && byId(STYLES, i.style) && typeof i.text === 'string' && i.qty > 0;
+      });
+    } catch (e) { state.cart = []; }
+  }
+  function total() { return state.cart.reduce(function (s, i) { return s + byId(PRODUCTS, i.product).price * i.qty; }, 0); }
+  function waText() {
+    var L = ['Halo UKIR.IN! Saya ingin memesan:', ''];
+    state.cart.forEach(function (i, n) {
+      var p = byId(PRODUCTS, i.product);
+      L.push((n + 1) + '. ' + p.name);
+      L.push('   Jumlah: ' + i.qty + ' pcs (' + idr(p.price * i.qty) + ')');
+      L.push('   Teks gravir: "' + i.text + '"');
+      L.push('   Gaya font: ' + byId(FONTS, i.font).label);
+      L.push('   Gaya gravir: ' + byId(STYLES, i.style).full);
+      L.push('   Posisi: ' + p.pos[i.pos].label);
+    });
+    L.push('', 'Total: ' + idr(total()), '', 'Mohon info ongkir dan cara pembayaran. Terima kasih!');
+    return L.join('\n');
+  }
+  function renderCart() {
+    var list = $('cartList'); list.innerHTML = '';
+    var count = state.cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    var badge = $('cartBadge'); badge.textContent = count;
+    badge.classList.toggle('hidden', !count); badge.classList.toggle('flex', !!count);
+    if (!state.cart.length) {
+      var e = document.createElement('li'); e.className = 'rounded-2xl border border-dashed border-line p-6 text-center text-muted';
+      e.textContent = 'Keranjang masih kosong. Rancang gravirmu di studio.'; list.appendChild(e);
+    }
+    state.cart.forEach(function (it, idx) {
+      var p = byId(PRODUCTS, it.product);
+      var li = document.createElement('li'); li.className = 'rounded-2xl border border-line bg-card p-4';
+      var top = document.createElement('div'); top.className = 'flex items-start gap-3';
+      var im = new Image(); im.src = p.img; im.alt = ''; im.className = 'h-14 w-14 flex-none rounded-lg object-cover';
+      var info = document.createElement('div'); info.className = 'min-w-0 flex-1';
+      var nm = document.createElement('p'); nm.className = 'text-sm font-semibold leading-snug'; nm.textContent = p.name;
+      var dt = document.createElement('p'); dt.className = 'mt-0.5 break-words text-sm'; dt.textContent = '“' + it.text + '”';
+      var ds = document.createElement('p'); ds.className = 'text-xs text-muted';
+      ds.textContent = byId(FONTS, it.font).label + ' · ' + byId(STYLES, it.style).label + ' · ' + p.pos[it.pos].label;
+      info.appendChild(nm); info.appendChild(dt); info.appendChild(ds);
+      var rm = document.createElement('button'); rm.className = 'rounded-full p-1.5 text-muted hover:bg-bg'; rm.setAttribute('aria-label', 'Hapus item');
+      rm.innerHTML = '<i data-lucide="trash-2" class="h-4 w-4"></i>';
+      rm.addEventListener('click', function () { state.cart.splice(idx, 1); save(); renderCart(); });
+      top.appendChild(im); top.appendChild(info); top.appendChild(rm);
+      var bot = document.createElement('div'); bot.className = 'mt-3 flex items-center justify-between';
+      var q = document.createElement('div'); q.className = 'flex items-center gap-1 rounded-full border border-line';
+      var m = document.createElement('button'); m.className = 'h-8 w-8'; m.textContent = '−'; m.setAttribute('aria-label', 'Kurangi jumlah');
+      var n = document.createElement('span'); n.className = 'w-6 text-center text-sm font-semibold'; n.textContent = it.qty;
+      var a = document.createElement('button'); a.className = 'h-8 w-8'; a.textContent = '+'; a.setAttribute('aria-label', 'Tambah jumlah');
+      m.addEventListener('click', function () { it.qty = Math.max(1, it.qty - 1); save(); renderCart(); });
+      a.addEventListener('click', function () { it.qty = Math.min(99, it.qty + 1); save(); renderCart(); });
+      q.appendChild(m); q.appendChild(n); q.appendChild(a);
+      var pr = document.createElement('span'); pr.className = 'font-semibold'; pr.textContent = idr(p.price * it.qty);
+      bot.appendChild(q); bot.appendChild(pr);
+      li.appendChild(top); li.appendChild(bot); list.appendChild(li);
+    });
+    $('total').textContent = idr(total());
+    var wa = $('waLink'), empty = !state.cart.length;
+    wa.href = empty ? '#' : 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText());
+    wa.setAttribute('aria-disabled', String(empty));
+    wa.classList.toggle('opacity-50', empty); wa.classList.toggle('pointer-events-none', empty);
+    if (window.lucide) lucide.createIcons();
+  }
+  function openCart(open) {
+    var d = $('drawer');
+    d.style.transform = open ? 'translateX(0)' : '';
+    d.classList.toggle('translate-x-full', !open);
+    d.setAttribute('aria-hidden', String(!open));
+    $('overlay').classList.toggle('hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) $('closeCart').focus();
+  }
+  function addToCart() {
+    var text = $('txt').value.trim();
+    if (!text) {
+      $('txt').focus(); $('txt').classList.add('border-red-500');
+      setTimeout(function () { $('txt').classList.remove('border-red-500'); }, 1200); return;
+    }
+    var hit = state.cart.filter(function (i) {
+      return i.product === state.product && i.font === state.font && i.style === state.style && i.pos === state.pos && i.text === text;
+    })[0];
+    if (hit) hit.qty = Math.min(99, hit.qty + state.qty);
+    else state.cart.push({ product:state.product, font:state.font, style:state.style, pos:state.pos, text:text, qty:state.qty });
+    save(); renderCart(); openCart(true);
+  }
+
+  /* ---------- Init ---------- */
+  function init() {
+    $('yr').textContent = new Date().getFullYear();
+    $('preview').setAttribute('data-eng', '1');
+    load();
+    renderStatic(); renderStudio(); renderCart();
+    $('txt').addEventListener('input', function () { renderPreview(false); });
+    $('txt').addEventListener('change', function () { renderPreview(true); });
+    $('qMinus').addEventListener('click', function () { state.qty = Math.max(1, state.qty - 1); renderStudio(); });
+    $('qPlus').addEventListener('click', function () { state.qty = Math.min(99, state.qty + 1); renderStudio(); });
+    $('addCart').addEventListener('click', addToCart);
+    $('openCart').addEventListener('click', function () { openCart(true); });
+    $('closeCart').addEventListener('click', function () { openCart(false); });
+    $('overlay').addEventListener('click', function () { openCart(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') openCart(false); });
+    $('waLink').addEventListener('click', function (ev) { if (!state.cart.length) ev.preventDefault(); });
+    window.addEventListener('resize', refitAll);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refitAll);
+    if (window.lucide) lucide.createIcons();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
